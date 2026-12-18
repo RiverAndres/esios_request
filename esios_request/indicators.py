@@ -1,8 +1,13 @@
 """
 Catalogue of readable aliases for e·sios indicators and archives.
 
-Units come from the API metadata (``magnitud``, checked on 2026-11-10). For energy and power the
-API only gives the magnitude ("Energía", "Potencia"); MWh and MW are e·sios' usual units.
+Units come from the API metadata (``magnitud``, checked on 2026-11-10 and 2026-12-18). For energy and
+power the API only gives the magnitude ("Energía", "Potencia"); MWh and MW are e·sios' usual units.
+Only indicators whose magnitude maps to one of these units (EUR/MWh, EUR/MW, MWh, MW) get an alias;
+the rest are still available by numeric id.
+
+The mFRR and imbalance indicators are published for the peninsular system (``geo_id`` 8741, not 3):
+filtering them with ``geo_ids=[3]`` returns an empty DataFrame (checked on 2026-12-18).
 """
 
 import difflib
@@ -53,6 +58,22 @@ INDICATORS: dict[str, Indicator] = {i.alias: i for i in (
     Indicator("band_afrr_down", 633, "MW", "aFRR down allocated band."),
     Indicator("e_afrr_act_up", 680, "MWh", "aFRR up activated energy."),
     Indicator("e_afrr_act_down", 681, "MWh", "aFRR down activated energy."),
+    # mFRR (tertiary regulation), scheduled activation. Energies and prices only have rows in the
+    # quarter-hours with activation. Spain joined MARI on 2024-12-10: 676/677 stop that day and 2197 starts.
+    Indicator("e_mfrr_act_up", 675, "MWh", "mFRR up allocated energy, scheduled activation."),
+    Indicator("e_mfrr_act_down", 674, "MWh", "mFRR down allocated energy, scheduled activation."),
+    Indicator("ref_mfrr_up", 1788, "MW", "mFRR up reserve requirement."),
+    Indicator("ref_mfrr_down", 1789, "MW", "mFRR down reserve requirement."),
+    Indicator("p_mfrr_act_up_ap", 677, "EUR/MWh", "mFRR up marginal price, scheduled activation."),
+    Indicator("p_mfrr_act_down_ap", 676, "EUR/MWh", "mFRR down marginal price, scheduled activation."),
+    Indicator("p_mfrr_act_mari", 2197, "EUR/MWh", "mFRR balancing energy price, scheduled activation (MARI)."),
+    # Imbalances (desvíos), P.O. 14.4. 686/687 are published in real time and closed the next day;
+    # 763/764 are the measured imbalance prices, revised with each settlement (they diverge afterwards).
+    Indicator("p_imb_up", 686, "EUR/MWh", "Upward imbalance collection price."),
+    Indicator("p_imb_down", 687, "EUR/MWh", "Downward imbalance payment price."),
+    Indicator("p_imb_meas_up", 763, "EUR/MWh", "Measured upward imbalance price."),
+    Indicator("p_imb_meas_down", 764, "EUR/MWh", "Measured downward imbalance price."),
+    Indicator("e_imb_net", 1338, "MWh", "Net generation-demand imbalance volume."),
 )}
 
 ARCHIVES: dict[str, Archive] = {a.alias: a for a in (

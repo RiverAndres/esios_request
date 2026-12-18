@@ -104,6 +104,27 @@ Installed via git: `pip install git+https://github.com/RiverAndres/esios_request
   with 600: returns only that geo. **Does not work for every indicator** (per the author): do not assume
   it filters; deduplication by `(datetime_utc, geo_id)` must keep working without it.
   The library forwards all `params` in every block.
+- mFRR and imbalance indicators (aliases `*_mfrr*`, `*_imb*`, 2026-12-18) are published only for
+  `geo_id` 8741 (Península): `geo_ids=[3]` returns **no rows**. The mFRR aliases are the author's own
+  list (names and ids from another project); do not add other mFRR ids without asking. Spain joined MARI
+  on 2024-12-10: 676/677 (pre-MARI marginal prices) stop that day and 2197 starts. 674/675 have data since
+  2014, 1788/1789 since 2016. mFRR energies and prices only have rows in quarter-hours with activation.
+- Catalogue criterion: unit from the API `magnitud` mapped to EUR/MWh, EUR/MW, MWh or MW (the test
+  enforces these four); description = short English rendering of the API name. Imbalance ids outside
+  it, with no alias: 684 (magnitude "Sentido", ±1), 685 ("Coeficiente", a %), 726/727 ("Coste", in fact
+  EUR/MWh: day-ahead price minus imbalance price), 765/766 (labelled "Precio €/MWh" but the values are
+  ratios to the day-ahead price). Without data now: 664–669 (until 2020-03), 767 (until 2020-12),
+  768 (until 2024-11). 686/687 and 763/764 match when published; 763/764 are revised with each
+  settlement (Nov 2025: ~3 % of quarter-hours differ).
+- Technical constraints (2026-12-18, **no aliases yet, by the author's decision**; all geo 8741, data
+  since ≥2014 unless noted). PDBF: energy 701–704 (Phase I/II up/down), net 10051 = 701 − 702 and
+  10270 = 703 − 704; average prices 705–708; weighted 10326/10327 (not the energy-weighted mean of
+  705–708); demand unit cost 710 (EUR/MWh, hourly). Real time: energy 720/721, 10052 = 720 + 721,
+  10253 = 720 − 721; prices 722/723 (10340/10341 identical); demand unit cost 725; limited energy
+  1725/1726. Security: 10321/10322/10325 (hourly). Additional reserve: 1880 (from 2021); 1881/10392
+  last data 2026-02. Breakdown by cause (SCB, SCA, CT, RTD, Otros, RSI, RBI, ASE) since 2018: 1790–1819,
+  2352/2353, 10362–10376, 10518. Magnitude "Coste" (EUR per quarter-hour): 709, 724, 1373–1376,
+  1723/1724. Down energies are positive. 706 has extreme values (up to 916 806 EUR/MWh, Nov 2026).
 
 ## Official API documentation
 - https://api.esios.ree.es/ — endpoint and parameter docs.

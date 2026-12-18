@@ -15,7 +15,7 @@ from .exceptions import (
 from .indicators import archive_catalogue, indicator_catalogue
 from .req_cache import clear_cache
 
-__version__ = "1.4.0"
+__version__ = "1.5.0"
 
 # No output by default: users decide whether to configure the "esios_request" logger.
 logging.getLogger("esios_request").addHandler(logging.NullHandler())

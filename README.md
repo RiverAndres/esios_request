@@ -180,7 +180,16 @@ archive_catalogue()     # indexed by alias: id, description
 | `p_pmi1` … `p_pmi7`, `e_pmi1` … `e_pmi7` | Intraday sessions 1 to 7: marginal price and energy traded |
 | `p_afrr_up`, `p_afrr_down`, `band_afrr_up`, `band_afrr_down` | aFRR reserve: price and allocated band |
 | `p_afrr_act_up`, `p_afrr_act_down`, `e_afrr_act_up`, `e_afrr_act_down` | aFRR activation: price and activated energy |
+| `e_mfrr_act_up`, `e_mfrr_act_down` | mFRR allocated energy, scheduled activation |
+| `ref_mfrr_up`, `ref_mfrr_down` | mFRR reserve requirements set by the TSO (MW) |
+| `p_mfrr_act_mari` | mFRR marginal price, scheduled activation, from MARI (from 2024-12-10) |
+| `p_mfrr_act_up_ap`, `p_mfrr_act_down_ap` | mFRR up and down marginal prices, scheduled activation, before MARI (until 2024-12-10) |
+| `p_imb_up`, `p_imb_down` | Imbalance prices, up and down: published in real time and closed the next day |
+| `p_imb_meas_up`, `p_imb_meas_down` | Measured imbalance prices: the same values at first, then revised with each settlement |
+| `e_imb_net` | Net generation-demand imbalance volume |
 | `uf`, `up`, `brp`, `entitled_participants` | Archives: physical units, programming units, balance responsible parties, entitled market participants |
+
+The mFRR and imbalance indicators are published for the peninsular system, `geo_id` 8741, not for Spain (3): `geo_ids=[3]` returns an empty DataFrame, so use `geo_ids=[8741]` or no filter. The mFRR energies and prices only have rows in the quarter-hours with activation: a missing quarter-hour means no activation, not missing data.
 
 An unknown alias raises `EsiosUnknownAlias` with suggestions, for example `Unknown indicator alias 'p_pmdd'. Did you mean: p_pmd?`. Numeric ids are always accepted, whether or not they have an alias; use `client.search()` to find them.
 

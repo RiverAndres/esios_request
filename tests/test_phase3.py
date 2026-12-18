@@ -464,7 +464,7 @@ def test_indicator_catalogue_dataframe():
 
     assert df.index.name == "alias"
     assert list(df.columns) == ["id", "unit", "description"]
-    assert len(df) == len(INDICATORS) == 24
+    assert len(df) == len(INDICATORS) == 36
     assert df.loc["p_pmd", "id"] == 600
     assert df["unit"].isin(["EUR/MWh", "EUR/MW", "MWh", "MW"]).all()
     assert df["description"].str.len().gt(0).all()

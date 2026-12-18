@@ -135,3 +135,6 @@ Known limitation: a closed window is cached forever, so values the API publishes
 - Async client (`httpx`).
 - ~~Reconsider the default `block_months`~~ → changed to 1 in v1.4.0.
 - Cache size limit or automatic clean-up: responses that never expire accumulate in the sqlite file.
+- ~~More aliases in the catalogue~~ → v1.5.0 (2026-12-18): 7 mFRR (the author's list) and 5 imbalance
+  aliases. Technical constraints (restricciones técnicas) were reviewed on the real API on 2026-12-18 and
+  left out for now, on the author's decision; the candidates are summarised in `CLAUDE.md`.
